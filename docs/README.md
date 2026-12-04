@@ -266,7 +266,6 @@ Object {
   echelon: String, //What echelon (Platoon/Company...)
   faker: Boolean, // Is it a Faker
   feintDummy: Boolean, // Is it a feint/dummy
-  fenintDummy: Boolean, // Legacy alias for feintDummy
   fill: Boolean, // Standard says it should be filled
   frame: Boolean, // Standard says it should be framed
   functionid: String, // Part of SIDC referring to the icon.
