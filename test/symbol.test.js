@@ -28,6 +28,18 @@ for (const key in sampleSymbolSvgs) {
 
 const symbol = new ms.Symbol("SFG-UCI----D");
 
+const feintDummyMetadata = {};
+for (const [sidc, expected] of [
+  ["SFGPUCI---F----", true],
+  ["SFGPUCI--------", false],
+  ["10031001121211000000", true],
+  ["10031000121211000000", false],
+]) {
+  const metadata = new ms.Symbol(sidc).getMetadata();
+  feintDummyMetadata[`${sidc} feintDummy`] = [metadata.feintDummy, expected];
+  feintDummyMetadata[`${sidc} fenintDummy`] = [metadata.fenintDummy, expected];
+}
+
 export default {
   "ms.Symbol": {
     "Returns a symbol object": [typeof symbol, "object"],
@@ -45,5 +57,6 @@ export default {
     setOptions: [typeof symbol.setOptions(), "object"],
     //toDataURL: [typeof symbol.toDataURL(), "string"] // TODO
   },
+  "Feint/dummy metadata": feintDummyMetadata,
   "Sample SVGs": sampleSvgs,
 };
