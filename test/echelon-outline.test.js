@@ -23,7 +23,22 @@ function echelonOffsets(sidc) {
   return [outline && outline.y, geometry ? geometry.y : "no echelon geometry"];
 }
 
+function platoonDotFills(options) {
+  const svg = new ms.Symbol("10031000141211000000", options).asSVG();
+  return [...svg.matchAll(/<circle\b[^>]*\bfill="([^"]*)"/g)]
+    .map((match) => match[1])
+    .join(", ");
+}
+
 export default {
+  "Echelon dot fills": {
+    "Each symbol uses its own fill color": [
+      [{ monoColor: "red" }, {}, { modifierColor: "blue" }, {}]
+        .map(platoonDotFills)
+        .join("; "),
+      "red, red, red; black, black, black; blue, blue, blue; black, black, black"
+    ]
+  },
   "Echelon outline offset": {
     "Friendly regiment": echelonOffsets("10031000171211000000"),
     "Hostile regiment": echelonOffsets("10061000171211000000"),

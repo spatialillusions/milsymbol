@@ -17,6 +17,7 @@ publication workflow and GitHub/npm version inventory.
 - Draw the speed leader on top of the frame. It was drawn behind the frame, so
   the frame fill hid the part inside it and the visible line was shorter than
   `speedLeader`.
+- Use each symbol's own fill color for echelon dots ([#367](https://github.com/spatialillusions/milsymbol/issues/367)).
 
 ## 3.0.6 - 2026-11-18
 

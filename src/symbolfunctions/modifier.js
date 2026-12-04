@@ -228,17 +228,14 @@ export default function modifier(ms) {
     const installationPadding = this.metadata.installation ? 15 : 0;
 
     if (echelons.hasOwnProperty(this.metadata.echelon)) {
-      geom = echelons[this.metadata.echelon].g;
-
-      for (let i = 0; i < geom.length; i++) {
-        geom[i].cssClass = cssEchelonClass;
-        if (geom[i].hasOwnProperty("fill")) {
-          if (geom[i].fill === true) {
-            geom[i].fill = color;
-          }
-          geom[i].cssClass = cssEchelonClass + " " + cssEchelonClass + "-fill";
+      geom = echelons[this.metadata.echelon].g.map((part) => {
+        const styledPart = Object.assign({}, part, { cssClass: cssEchelonClass });
+        if (part.hasOwnProperty("fill")) {
+          if (part.fill === true) styledPart.fill = color;
+          styledPart.cssClass = cssEchelonClass + " " + cssEchelonClass + "-fill";
         }
-      }
+        return styledPart;
+      });
 
       //outline
       if (this.style.outlineWidth > 0)
