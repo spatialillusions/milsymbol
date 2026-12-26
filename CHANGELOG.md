@@ -10,7 +10,13 @@ Historical wording is retained; duplicate version headings and empty template
 categories are omitted. See [Development resources](dev/README.md) for the
 publication workflow and GitHub/npm version inventory.
 
-## 3.0.7 - Unreleased
+## 3.0.7 - 2026-12-26
+
+### Added
+
+- Expose the correctly spelled `feintDummy` flag in `getMetadata()` and the
+  TypeScript `SymbolMetadata` type. The original spelling remains available
+  for backward compatibility.
 
 ### Fixed
 
